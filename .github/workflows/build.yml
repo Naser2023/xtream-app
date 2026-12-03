@@ -1,31 +1,46 @@
 name: Build Android APK
+
 on:
   push:
     branches: [ "main", "master" ]
   workflow_dispatch:
+
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
         with:
-          node-version: 20
-      - uses: actions/setup-java@v4
+          node-version: 22
+
+      - name: Setup Java 21
+        uses: actions/setup-java@v4
         with:
-          distribution: 'zulu'
-          java-version: '17'
-      - name: Install & Setup
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Install Packages
         run: |
           npm install
+
+      - name: Setup Android Platform
+        run: |
           npx cap add android || true
           npx cap sync android
-          chmod +x android/gradlew
+
       - name: Build APK
         run: |
           cd android
-          ./gradlew assembleDebug
-      - uses: actions/upload-artifact@v4
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
         with:
           name: Xtream-Player-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
