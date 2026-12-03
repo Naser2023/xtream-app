@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#0B1220">
+<title>Xtream Player</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section id="login" class="screen">
+  <div class="card">
+    <h1>Xtream Player</h1>
+    <p class="muted">أدخل بيانات اشتراكك (Xtream Codes API)</p>
+    <input id="name" placeholder="اسم الحساب (اختياري)">
+    <input id="server" placeholder="http://example.com:8080" inputmode="url" autocapitalize="off">
+    <input id="user" placeholder="اسم المستخدم" autocapitalize="off">
+    <input id="pass" placeholder="كلمة المرور" type="password">
+    <button id="btnLogin" class="primary">تسجيل الدخول</button>
+    <div id="loginErr" class="err"></div>
+    <div id="saved"></div>
+  </div>
+</section>
+
+<section id="main" class="screen hidden">
+  <header>
+    <div class="tabs">
+      <button data-tab="live" class="active">مباشر</button>
+      <button data-tab="vod">أفلام</button>
+      <button data-tab="series">مسلسلات</button>
+      <button data-tab="fav">المفضلة</button>
+    </div>
+    <button id="btnLogout" class="ghost">خروج</button>
+  </header>
+  <div class="bar">
+    <input id="search" placeholder="بحث...">
+  </div>
+  <div id="cats" class="chips"></div>
+  <div id="grid" class="grid"></div>
+  <div id="status" class="muted center"></div>
+</section>
+
+<section id="episodes" class="overlay hidden">
+  <div class="sheet">
+    <div class="sheet-head"><b id="epTitle"></b><button id="epClose" class="ghost">إغلاق</button></div>
+    <div id="epBody"></div>
+  </div>
+</section>
+
+<section id="player" class="overlay hidden black">
+  <div class="sheet-head"><b id="plTitle"></b><button id="plClose" class="ghost">إغلاق</button></div>
+  <video id="video" controls autoplay playsinline></video>
+  <div id="plErr" class="err center"></div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+<script src="app.js"></script>
+</body>
+</html>
